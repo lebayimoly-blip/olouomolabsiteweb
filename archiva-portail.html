@@ -5,119 +5,444 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Archives de l'Agence Gabonaise de Presse — recherche et commande</title>
   <meta name="description" content="Recherchez dans les archives de l'Agence Gabonaise de Presse et obtenez une copie numérique des documents (dépêches, publications, photos) par Mobile Money.">
+  <meta name="theme-color" content="#0A3F7E">
+  <link rel="icon" type="image/png" href="images/archiva-portail/logo-agp.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
-    :root{--navy:#0A3F7E;--deep:#082F5F;--sky:#36A9E1;--soft:#E3F2FB;--gold:#F5B800;--bg:#F2F5F9;--ink:#16233A;--mut:#62708A;--line:#DCE3EE;--ok:#1E9E6A;--red:#C6423A}
+    :root{
+      --navy:#0A3F7E;--deep:#072B57;--nuit:#051E3E;--sky:#36A9E1;--soft:#E6F3FC;--gold:#F5B800;--gold-soft:#FFF4D1;
+      --bg:#F3F6FA;--ink:#14213A;--mut:#5F6E88;--line:#DCE3EE;--ok:#1E9E6A;--red:#C6423A;--blanc:#fff;
+      --ombre:0 10px 30px rgba(10,63,126,.10);--ombre-forte:0 18px 46px rgba(10,63,126,.18)
+    }
     *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
     a{color:var(--navy)}
-    header{background:linear-gradient(150deg,var(--deep),var(--navy));color:#fff;padding:2.2rem 1rem 4.5rem}
-    .wrap{max-width:1040px;margin:0 auto}
-    .marque{display:flex;align-items:center;gap:.7rem;font-weight:700;letter-spacing:.02em;opacity:.95}
-    .marque span{display:inline-block;background:var(--gold);color:var(--deep);border-radius:6px;padding:.1rem .45rem;font-size:.8rem}
-    h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:1.2rem 0 .6rem}
-    header p{color:rgba(255,255,255,.82);max-width:42rem}
-    .recherche{margin-top:-2.6rem;background:#fff;border-radius:14px;box-shadow:0 12px 32px rgba(10,63,126,.15);padding:1rem;display:flex;gap:.6rem}
-    .recherche input{flex:1;border:1px solid var(--line);border-radius:10px;padding:.85rem 1rem;font-size:1rem;font-family:inherit;min-width:0}
-    .recherche input:focus{outline:2px solid var(--sky);border-color:transparent}
-    button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;font-weight:600;font-size:.95rem;padding:.8rem 1.2rem}
+    img{max-width:100%;display:block}
+    .wrap{max-width:1120px;margin:0 auto;padding:0 1.1rem}
+    button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;font-weight:600;font-size:.95rem;padding:.8rem 1.2rem;transition:transform .15s,background .15s,box-shadow .15s}
+    button:active{transform:translateY(1px)}
+    button:disabled{opacity:.6;cursor:wait}
     .principal{background:var(--navy);color:#fff}
     .principal:hover{background:var(--deep)}
-    .or{background:var(--gold);color:var(--deep)}
+    .or{background:var(--gold);color:var(--nuit)}
+    .or:hover{background:#FFC81F;box-shadow:0 6px 16px rgba(245,184,0,.35)}
     .secondaire{background:#fff;color:var(--navy);border:1px solid var(--navy)}
-    .info{color:var(--mut);font-size:.9rem;margin:1.1rem .2rem}
-    .resultats{display:grid;gap:.9rem;margin-bottom:3rem}
-    .doc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.2rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:center}
-    .doc h3{font-size:1.05rem;margin-bottom:.25rem}
-    .meta{font-size:.82rem;color:var(--mut)}
-    .cote{font-family:ui-monospace,Menlo,monospace;background:var(--soft);color:var(--navy);border-radius:5px;padding:.08rem .4rem;font-size:.78rem}
-    .extrait{font-size:.9rem;color:#3A4A63;margin-top:.45rem}
-    .prix{text-align:right}
-    .prix b{display:block;font-size:1.15rem;color:var(--navy);margin-bottom:.4rem;white-space:nowrap}
-    .vide{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:2rem;text-align:center;color:var(--mut)}
-    .suite{text-align:center;margin:-1.5rem 0 3rem}
-    dialog{border:0;border-radius:16px;padding:0;max-width:460px;width:calc(100% - 2rem);box-shadow:0 24px 60px rgba(0,0,0,.3)}
-    dialog::backdrop{background:rgba(8,47,95,.55)}
-    .boite{padding:1.5rem}
-    .boite h2{font-size:1.2rem;margin-bottom:.3rem;color:var(--navy)}
-    .boite label{display:block;font-size:.82rem;color:var(--mut);margin:.8rem 0 .25rem}
-    .boite input{width:100%;border:1px solid var(--line);border-radius:9px;padding:.7rem .85rem;font-size:.95rem;font-family:inherit}
+    .secondaire:hover{background:var(--soft)}
+    .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+    /* ---------- Bandeau du mode test ---------- */
+    .bandeau-test{background:var(--gold-soft);color:#6B4F00;font-size:.84rem;text-align:center;padding:.45rem 1rem;border-bottom:1px solid #F0D27A}
+
+    /* ---------- En-tête ---------- */
+    .entete{position:sticky;top:0;z-index:20;background:rgba(5,30,62,.96);backdrop-filter:blur(8px);color:#fff}
+    .entete .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;height:66px}
+    .marque{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff}
+    .marque img{width:42px;height:42px;border-radius:50%;background:#fff}
+    .marque b{display:block;font-size:.95rem;letter-spacing:.01em}
+    .marque small{display:block;font-size:.72rem;color:rgba(255,255,255,.7);letter-spacing:.12em;text-transform:uppercase}
+    .nav{display:flex;gap:1.3rem;font-size:.88rem}
+    .nav a{color:rgba(255,255,255,.85);text-decoration:none}
+    .nav a:hover{color:var(--gold)}
+
+    /* ---------- Héros ---------- */
+    .heros{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,var(--nuit) 0%,var(--deep) 45%,var(--navy) 100%)}
+    .heros::before{content:"";position:absolute;inset:0;background:url(images/archiva-portail/redaction.jpg) right center/cover no-repeat;opacity:.22;mix-blend-mode:luminosity;
+      -webkit-mask-image:linear-gradient(90deg,transparent 15%,#000 70%);mask-image:linear-gradient(90deg,transparent 15%,#000 70%)}
+    .heros::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,var(--gold),#FFD866,var(--gold))}
+    .heros .wrap{position:relative;padding-top:3.4rem;padding-bottom:4.8rem}
+    .surtitre{display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:99px;padding:.3rem .8rem;font-size:.8rem;letter-spacing:.04em}
+    .surtitre i{width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(245,184,0,.25)}
+    .heros h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(2rem,4.6vw,3.2rem);line-height:1.12;margin:1.1rem 0 .9rem;max-width:44rem}
+    .heros h1 em{font-style:normal;color:var(--gold)}
+    .heros p.lead{color:rgba(255,255,255,.84);max-width:40rem;font-size:1.05rem}
+    .recherche{margin-top:1.8rem;background:#fff;border-radius:16px;box-shadow:var(--ombre-forte);padding:.55rem;display:flex;gap:.5rem;max-width:760px}
+    .recherche .champ{flex:1;display:flex;align-items:center;gap:.6rem;padding:0 .8rem;min-width:0}
+    .recherche svg{flex:none;color:var(--mut)}
+    .recherche input{flex:1;border:0;padding:.85rem 0;font-size:1.02rem;font-family:inherit;min-width:0;color:var(--ink);background:transparent}
+    .recherche input:focus{outline:none}
+    .recherche:focus-within{box-shadow:0 0 0 3px rgba(54,169,225,.45),var(--ombre-forte)}
+    .suggestions{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1rem;align-items:center;font-size:.85rem;color:rgba(255,255,255,.75)}
+    .suggestions button{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25);padding:.35rem .8rem;border-radius:99px;font-weight:500;font-size:.84rem}
+    .suggestions button:hover{background:rgba(255,255,255,.2)}
+
+    /* ---------- Atouts ---------- */
+    .atouts{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:-2.6rem;position:relative;z-index:2}
+    .atout{background:#fff;border-radius:14px;box-shadow:var(--ombre);padding:1.05rem 1.1rem;display:flex;gap:.8rem;align-items:flex-start}
+    .atout .ico{flex:none;width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:var(--soft);color:var(--navy)}
+    .atout:nth-child(2) .ico{background:var(--gold-soft);color:#9A6A00}
+    .atout:nth-child(3) .ico{background:#E2F4EC;color:var(--ok)}
+    .atout:nth-child(4) .ico{background:#EEE9FB;color:#5B45A8}
+    .atout b{display:block;font-size:.93rem}
+    .atout span{font-size:.82rem;color:var(--mut)}
+
+    /* ---------- Catalogue ---------- */
+    section{scroll-margin-top:80px}
+    .catalogue{padding:2.6rem 0 1rem}
+    .titre-section{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+    .titre-section h2{font-family:'Playfair Display',Georgia,serif;font-size:1.65rem;color:var(--nuit)}
+    .titre-section p{color:var(--mut);font-size:.9rem}
+    .outils{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
+    .outils select{font-family:inherit;font-size:.88rem;border:1px solid var(--line);border-radius:9px;padding:.5rem .7rem;background:#fff;color:var(--ink)}
+    .filtres{display:flex;gap:.45rem;flex-wrap:wrap;margin:.2rem 0 1.2rem}
+    .filtres button{background:#fff;border:1px solid var(--line);color:var(--ink);padding:.42rem .85rem;border-radius:99px;font-weight:500;font-size:.84rem}
+    .filtres button span{color:var(--mut);margin-left:.25rem;font-size:.78rem}
+    .filtres button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+    .filtres button[aria-pressed="true"] span{color:rgba(255,255,255,.75)}
+    .resultats{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.1rem}
+    .doc{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s,border-color .18s}
+    .doc:hover{transform:translateY(-3px);box-shadow:var(--ombre-forte);border-color:transparent}
+    .doc .tete{display:flex;gap:.9rem;padding:1.05rem 1.1rem .7rem;align-items:flex-start}
+    .vignette{flex:none;width:62px;height:78px;border-radius:8px;position:relative;background:linear-gradient(160deg,#fff,var(--soft));border:1px solid var(--line);display:grid;place-items:center;color:var(--navy)}
+    .vignette::after{content:"";position:absolute;top:-1px;right:-1px;width:16px;height:16px;background:linear-gradient(225deg,var(--bg) 50%,var(--line) 50%);border-bottom-left-radius:4px}
+    .vignette small{position:absolute;bottom:5px;font-size:.6rem;font-weight:700;letter-spacing:.06em;color:var(--mut)}
+    .doc h3{font-size:1.02rem;line-height:1.3;margin-bottom:.35rem}
+    .etiquettes{display:flex;flex-wrap:wrap;gap:.35rem}
+    .etq{font-size:.72rem;font-weight:600;border-radius:99px;padding:.12rem .55rem;background:var(--soft);color:var(--navy)}
+    .etq.type{background:var(--gold-soft);color:#7A5600}
+    .meta{font-size:.8rem;color:var(--mut);padding:0 1.1rem;display:flex;flex-wrap:wrap;gap:.25rem .9rem}
+    .meta span{display:inline-flex;align-items:center;gap:.3rem}
+    .cote{font-family:ui-monospace,Menlo,monospace;font-size:.76rem;color:var(--navy)}
+    .extrait{font-size:.88rem;color:#3A4A63;margin:.7rem 1.1rem 0;padding-left:.75rem;border-left:3px solid var(--gold);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    .extrait b{background:var(--gold-soft);color:var(--nuit);font-weight:600;padding:0 .1rem;border-radius:3px}
+    .pied{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding:1rem 1.1rem;border-top:1px solid var(--line);background:#FAFCFE}
+    .prix{font-size:1.2rem;font-weight:800;color:var(--nuit);white-space:nowrap}
+    .prix small{display:block;font-size:.7rem;font-weight:500;color:var(--mut)}
+    .squelette{background:#fff;border:1px solid var(--line);border-radius:16px;height:230px;position:relative;overflow:hidden}
+    .squelette::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(230,243,252,.9),transparent);transform:translateX(-100%);animation:luire 1.3s infinite}
+    @keyframes luire{to{transform:translateX(100%)}}
+    .vide{grid-column:1/-1;background:#fff;border:1px dashed #C7D2E3;border-radius:16px;padding:2.4rem 1.5rem;text-align:center;color:var(--mut)}
+    .vide svg{margin:0 auto .8rem;color:#A9B7CD}
+    .vide b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.3rem}
+    .suite{text-align:center;margin:1.6rem 0 0}
+    .info{color:var(--mut);font-size:.9rem}
+
+    /* ---------- Étapes ---------- */
+    .bloc{padding:3.4rem 0}
+    .bloc.clair{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .centre{text-align:center;max-width:40rem;margin:0 auto 2.2rem}
+    .centre h2{font-family:'Playfair Display',Georgia,serif;font-size:1.85rem;color:var(--nuit);margin-bottom:.4rem}
+    .centre p{color:var(--mut)}
+    .etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:etape}
+    .etape{position:relative;background:var(--bg);border-radius:16px;padding:1.6rem 1.4rem 1.4rem}
+    .etape .num{position:absolute;top:-14px;left:1.4rem;width:32px;height:32px;border-radius:50%;background:var(--gold);color:var(--nuit);font-weight:800;display:grid;place-items:center;box-shadow:0 4px 10px rgba(245,184,0,.4)}
+    .etape .ico{width:48px;height:48px;border-radius:12px;background:#fff;color:var(--navy);display:grid;place-items:center;margin-bottom:.8rem;box-shadow:var(--ombre)}
+    .etape h3{font-size:1.02rem;margin-bottom:.3rem}
+    .etape p{font-size:.88rem;color:var(--mut)}
+
+    /* ---------- Ce que vous recevez ---------- */
+    .recu{display:grid;grid-template-columns:1.05fr 1fr;gap:2.4rem;align-items:center}
+    .apercu{position:relative;height:330px}
+    .feuille{position:absolute;background:#fff;border-radius:8px;box-shadow:var(--ombre-forte);width:62%;height:86%;padding:1.2rem}
+    .feuille.f1{left:4%;top:8%;transform:rotate(-5deg);opacity:.75}
+    .feuille.f2{left:26%;top:2%;transform:rotate(2deg)}
+    .ligne{height:8px;border-radius:4px;background:#E5EBF3;margin:.55rem 0}
+    .ligne.t{height:14px;width:70%;background:#C9D6E8}
+    .ligne.c{width:85%}.ligne.d{width:60%}
+    .feuille .filig{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:1.6rem;color:rgba(10,63,126,.09);transform:rotate(-30deg);letter-spacing:.08em}
+    .feuille .bas{position:absolute;left:0;right:0;bottom:0;background:var(--soft);color:var(--navy);font-size:.62rem;padding:.35rem .6rem;border-radius:0 0 8px 8px}
+    .liste{list-style:none;display:grid;gap:.9rem}
+    .liste li{display:flex;gap:.8rem;align-items:flex-start}
+    .liste .coche{flex:none;width:26px;height:26px;border-radius:50%;background:#E2F4EC;color:var(--ok);display:grid;place-items:center;font-weight:800;font-size:.85rem}
+    .liste b{display:block}
+    .liste span{font-size:.88rem;color:var(--mut)}
+
+    /* ---------- Questions ---------- */
+    .faq{max-width:780px;margin:0 auto;display:grid;gap:.7rem}
+    .faq details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 1.1rem}
+    .faq summary{cursor:pointer;list-style:none;padding:1rem 0;font-weight:600;display:flex;justify-content:space-between;gap:1rem}
+    .faq summary::-webkit-details-marker{display:none}
+    .faq summary::after{content:"+";color:var(--navy);font-size:1.3rem;line-height:1}
+    .faq details[open] summary::after{content:"–"}
+    .faq details p{padding:0 0 1rem;color:#3A4A63;font-size:.92rem}
+
+    /* ---------- Appel ---------- */
+    .appel{background:linear-gradient(120deg,var(--navy),var(--deep));color:#fff;border-radius:20px;padding:2.2rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;position:relative;overflow:hidden}
+    .appel::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:30px solid rgba(245,184,0,.18)}
+    .appel h2{font-family:'Playfair Display',Georgia,serif;font-size:1.5rem;margin-bottom:.3rem}
+    .appel p{color:rgba(255,255,255,.82);max-width:36rem}
+    .appel a.or{display:inline-block;text-decoration:none;border-radius:10px;font-weight:600;padding:.85rem 1.3rem;position:relative;z-index:1}
+
+    /* ---------- Pied de page ---------- */
+    footer{background:var(--nuit);color:rgba(255,255,255,.7);font-size:.84rem;margin-top:3.4rem}
+    footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem;padding-top:2.6rem;padding-bottom:2rem}
+    footer h4{color:#fff;font-size:.9rem;margin-bottom:.6rem}
+    footer a{color:rgba(255,255,255,.8);text-decoration:none}
+    footer a:hover{color:var(--gold)}
+    footer ul{list-style:none;display:grid;gap:.35rem}
+    footer .marque{margin-bottom:.8rem}
+    .bas-page{border-top:1px solid rgba(255,255,255,.12);text-align:center;padding:1rem;font-size:.78rem}
+
+    /* ---------- Fenêtre de commande ---------- */
+    dialog{margin:auto;border:0;border-radius:18px;padding:0;max-width:480px;width:calc(100% - 2rem);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+    dialog::backdrop{background:rgba(5,30,62,.6);backdrop-filter:blur(2px)}
+    .dlg-tete{background:linear-gradient(120deg,var(--navy),var(--deep));color:#fff;padding:1.2rem 1.4rem}
+    .dlg-tete small{color:rgba(255,255,255,.7);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase}
+    .dlg-tete h2{font-size:1.08rem;margin:.25rem 0 .1rem;line-height:1.3}
+    .dlg-tete .prix{color:var(--gold);font-size:1.15rem}
+    .progression{display:flex;gap:.4rem;padding:.9rem 1.4rem 0}
+    .progression span{flex:1;height:5px;border-radius:3px;background:var(--line)}
+    .progression span.fait{background:var(--gold)}
+    .boite{padding:1.1rem 1.4rem 1.4rem}
+    .boite h3{font-size:1.05rem;color:var(--navy);margin-bottom:.2rem}
+    .boite label{display:block;font-size:.82rem;color:var(--mut);margin:.8rem 0 .25rem;font-weight:500}
+    .boite input{width:100%;border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;font-size:.95rem;font-family:inherit}
+    .boite input:focus{outline:2px solid var(--sky);border-color:transparent}
+    .boite .aide{font-size:.78rem;color:var(--mut);margin-top:.3rem}
     .actions{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.2rem;flex-wrap:wrap}
     .erreur{color:var(--red);font-size:.88rem;margin-top:.8rem}
-    .test{background:#FFF4D6;border:1px solid #F0D27A;color:#7A5A00;border-radius:10px;padding:.7rem .85rem;font-size:.85rem;margin-top:1rem}
+    .test{background:var(--gold-soft);border:1px solid #F0D27A;color:#6B4F00;border-radius:10px;padding:.8rem .9rem;font-size:.85rem;margin-top:1rem}
+    .attente{display:flex;align-items:center;gap:.8rem;margin-top:.8rem;color:var(--mut);font-size:.9rem}
+    .roue{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--navy);animation:tourne .8s linear infinite}
+    @keyframes tourne{to{transform:rotate(360deg)}}
     .succes{text-align:center}
-    .succes .rond{width:64px;height:64px;border-radius:50%;background:#E2F4EC;color:var(--ok);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:0 auto .8rem}
-    footer{background:#fff;border-top:1px solid var(--line);padding:1.4rem 1rem;font-size:.82rem;color:var(--mut);text-align:center}
-    @media (max-width:640px){.doc{grid-template-columns:1fr}.prix{text-align:left;display:flex;align-items:center;justify-content:space-between}.prix b{margin:0}.recherche{flex-direction:column}}
+    .succes .rond{width:68px;height:68px;border-radius:50%;background:#E2F4EC;color:var(--ok);font-size:2rem;display:flex;align-items:center;justify-content:center;margin:.4rem auto .8rem}
+    .securite{display:flex;align-items:center;gap:.4rem;justify-content:center;font-size:.76rem;color:var(--mut);margin-top:1rem}
+
+    @media (max-width:900px){
+      .atouts{grid-template-columns:repeat(2,1fr)}
+      .etapes{grid-template-columns:1fr;gap:1.8rem}
+      .recu{grid-template-columns:1fr}
+      .apercu{height:260px;max-width:420px}
+      footer .wrap{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .nav{display:none}
+      .heros .wrap{padding-top:2.4rem}
+      .recherche{flex-direction:column}
+      .recherche .champ{border-bottom:1px solid var(--line)}
+      .atouts{grid-template-columns:1fr;margin-top:-1.8rem}
+      .resultats{grid-template-columns:1fr}
+      .appel{padding:1.6rem}
+    }
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
   </style>
 </head>
 <body>
-  <header>
+  <div class="bandeau-test" id="bandeau-test" hidden>Service en phase de test : les paiements sont simulés et aucun montant n'est prélevé.</div>
+
+  <header class="entete">
     <div class="wrap">
-      <div class="marque">AGENCE GABONAISE DE PRESSE <span>ARCHIVES</span></div>
-      <h1>Retrouvez un document dans les archives de l'AGP</h1>
-      <p>Dépêches, publications, photos et documents publics de l'Agence. Recherchez librement ; une copie numérique vous est envoyée par e-mail après paiement par Mobile Money.</p>
+      <a class="marque" href="#haut" aria-label="Archives de l'Agence Gabonaise de Presse">
+        <img src="images/archiva-portail/logo-agp.png" alt="" width="42" height="42">
+        <div><b>Agence Gabonaise de Presse</b><small>Portail des archives</small></div>
+      </a>
+      <nav class="nav" aria-label="Navigation">
+        <a href="#catalogue">Catalogue</a>
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#questions">Questions</a>
+      </nav>
     </div>
   </header>
 
-  <main class="wrap" style="padding:0 1rem">
-    <form class="recherche" id="formulaire">
-      <input id="q" type="search" placeholder="Mot-clé, lieu, sujet… (ex. cacao Woleu-Ntem)" aria-label="Rechercher dans les archives">
-      <button class="principal" type="submit">Rechercher</button>
-    </form>
-    <p class="info" id="info">Saisissez un mot-clé, ou parcourez les documents les plus récents ci-dessous.</p>
-    <div class="resultats" id="resultats"></div>
-    <div class="suite" id="suite" hidden><button class="secondaire" id="plus">Voir plus de résultats</button></div>
+  <section class="heros" id="haut">
+    <div class="wrap">
+      <span class="surtitre"><i></i>66 ans d'information au service du Gabon</span>
+      <h1>La mémoire de l'actualité gabonaise, <em>à portée de clic</em></h1>
+      <p class="lead">Dépêches, publications, photos et documents publics de l'Agence Gabonaise de Presse. Recherchez librement, puis recevez une copie numérique officielle par e-mail après un paiement Mobile Money.</p>
+      <form class="recherche" id="formulaire" role="search">
+        <label class="champ">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="sr">Rechercher dans les archives</span>
+          <input id="q" type="search" placeholder="Mot-clé, lieu, personnalité, événement…" autocomplete="off">
+        </label>
+        <button class="or" type="submit">Rechercher</button>
+      </form>
+      <div class="suggestions" id="suggestions">
+        <span>Exemples :</span>
+        <button type="button" data-q="Conseil des ministres">Conseil des ministres</button>
+        <button type="button" data-q="Libreville">Libreville</button>
+        <button type="button" data-q="cacao">Cacao</button>
+        <button type="button" data-q="élections">Élections</button>
+        <button type="button" data-q="sport">Sport</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="atouts">
+      <div class="atout"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div><b>Copie officielle</b><span>Délivrée et marquée par l'AGP</span></div></div>
+      <div class="atout"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div><div><b>Mobile Money</b><span>Airtel Money ou Moov Money</span></div></div>
+      <div class="atout"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16v12H4z"/><path d="m4 7 8 6 8-6"/></svg></div><div><b>Reçu par e-mail</b><span>Lien de téléchargement immédiat</span></div></div>
+      <div class="atout"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h12"/></svg></div><div><b>Recherche plein texte</b><span>Jusque dans le contenu des documents</span></div></div>
+    </div>
+  </div>
+
+  <main>
+    <section class="catalogue wrap" id="catalogue">
+      <div class="titre-section">
+        <div>
+          <h2 id="titre-resultats">Documents disponibles</h2>
+          <p class="info" id="info" aria-live="polite">Chargement du catalogue…</p>
+        </div>
+        <div class="outils">
+          <label for="tri" class="sr">Trier</label>
+          <select id="tri">
+            <option value="pertinence">Les plus pertinents</option>
+            <option value="recents">Les plus récents</option>
+            <option value="anciens">Les plus anciens</option>
+            <option value="prix">Prix croissant</option>
+          </select>
+        </div>
+      </div>
+      <div class="filtres" id="filtres" role="group" aria-label="Filtrer par thème"></div>
+      <div class="resultats" id="resultats"></div>
+      <div class="suite" id="suite" hidden><button class="secondaire" id="plus">Voir plus de documents</button></div>
+    </section>
+
+    <section class="bloc clair" id="fonctionnement">
+      <div class="wrap">
+        <div class="centre">
+          <h2>Comment ça marche</h2>
+          <p>Trois étapes, quelques minutes, sans créer de compte.</p>
+        </div>
+        <div class="etapes">
+          <div class="etape"><span class="num">1</span>
+            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
+            <h3>Recherchez</h3><p>Un mot-clé, un lieu, un nom : la recherche porte sur les titres et sur le texte des documents. Un extrait vous aide à choisir.</p></div>
+          <div class="etape"><span class="num">2</span>
+            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+            <h3>Payez par Mobile Money</h3><p>Indiquez votre nom, votre e-mail et votre numéro Airtel Money ou Moov Money, puis validez le paiement sur votre téléphone.</p></div>
+          <div class="etape"><span class="num">3</span>
+            <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></div>
+            <h3>Téléchargez</h3><p>Vous recevez aussitôt un e-mail avec votre lien personnel : le document en PDF, valable 48 heures.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc">
+      <div class="wrap recu">
+        <div class="apercu" aria-hidden="true">
+          <div class="feuille f1"><div class="ligne t"></div><div class="ligne"></div><div class="ligne c"></div><div class="ligne d"></div><div class="ligne"></div><div class="ligne c"></div></div>
+          <div class="feuille f2"><div class="ligne t"></div><div class="ligne"></div><div class="ligne c"></div><div class="ligne"></div><div class="ligne d"></div><div class="ligne c"></div><div class="ligne"></div><div class="ligne d"></div>
+            <div class="filig">AGP - COPIE</div><div class="bas">Copie délivrée par l'Agence Gabonaise de Presse — commande CMD-…</div></div>
+        </div>
+        <div>
+          <div class="centre" style="text-align:left;margin:0 0 1.4rem">
+            <h2>Ce que vous recevez</h2>
+            <p>Une copie numérique fidèle au document conservé dans les archives de l'Agence.</p>
+          </div>
+          <ul class="liste">
+            <li><span class="coche">✓</span><div><b>Un PDF de qualité</b><span>Toutes les pages du document, dans leur format d'origine, y compris les grands formats.</span></div></li>
+            <li><span class="coche">✓</span><div><b>Une copie authentifiée</b><span>Chaque page porte la mention de la copie délivrée par l'AGP, à votre nom et à la date de la commande.</span></div></li>
+            <li><span class="coche">✓</span><div><b>Un lien personnel</b><span>Valable 48 heures et utilisable 5 fois. L'e-mail vaut reçu de paiement.</span></div></li>
+            <li><span class="coche">✓</span><div><b>Un usage encadré</b><span>Pour un usage personnel, de recherche ou documentaire. La reproduction et la revente sont interdites.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloc clair" id="questions">
+      <div class="wrap">
+        <div class="centre"><h2>Questions fréquentes</h2><p>Tout ce qu'il faut savoir avant de commander.</p></div>
+        <div class="faq">
+          <details><summary>Faut-il créer un compte ?</summary><p>Non. Il suffit d'indiquer votre nom, votre adresse e-mail et votre numéro Mobile Money au moment de la commande.</p></details>
+          <details><summary>Quels moyens de paiement sont acceptés ?</summary><p>Airtel Money et Moov Money. Le paiement se valide directement sur votre téléphone ; vous ne communiquez jamais votre code secret sur ce site.</p></details>
+          <details><summary>Je n'ai pas reçu l'e-mail, que faire ?</summary><p>Vérifiez le dossier des courriers indésirables (spam). Si rien n'est arrivé après quelques minutes, contactez l'AGP en indiquant votre numéro de commande : le lien peut vous être renvoyé.</p></details>
+          <details><summary>Mon lien a expiré ou ne fonctionne plus.</summary><p>Le lien est valable 48 heures et permet 5 téléchargements. Passé ce délai, contactez l'AGP avec votre numéro de commande pour en obtenir un nouveau.</p></details>
+          <details><summary>Puis-je publier ou revendre le document ?</summary><p>Non. Les copies sont délivrées pour un usage personnel, de recherche ou documentaire. Pour une reproduction ou une publication, adressez une demande d'autorisation à l'Agence Gabonaise de Presse.</p></details>
+          <details><summary>Je ne trouve pas le document que je cherche.</summary><p>Essayez d'autres mots-clés (un lieu, un nom, une année). Tous les documents des archives ne sont pas encore proposés en ligne : contactez l'AGP pour une demande particulière.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" style="margin-top:3rem">
+      <div class="appel">
+        <div>
+          <h2>Une recherche particulière ?</h2>
+          <p>Archives anciennes, photos, dossiers thématiques : le service des archives de l'Agence Gabonaise de Presse peut vous orienter.</p>
+        </div>
+        <a class="or" href="https://www.agpgabon.ga" target="_blank" rel="noopener">Contacter l'AGP</a>
+      </div>
+    </section>
   </main>
 
-  <dialog id="dlg">
+  <footer>
+    <div class="wrap">
+      <div>
+        <a class="marque" href="#haut"><img src="images/archiva-portail/logo-agp.png" alt="" width="42" height="42"><div><b>Agence Gabonaise de Presse</b><small>Portail des archives</small></div></a>
+        <p>Les copies délivrées sont réservées à un usage personnel, de recherche ou documentaire ; toute reproduction ou revente est interdite.</p>
+      </div>
+      <div>
+        <h4>Le portail</h4>
+        <ul><li><a href="#catalogue">Catalogue</a></li><li><a href="#fonctionnement">Comment ça marche</a></li><li><a href="#questions">Questions fréquentes</a></li></ul>
+      </div>
+      <div>
+        <h4>L'Agence</h4>
+        <ul><li><a href="https://www.agpgabon.ga" target="_blank" rel="noopener">www.agpgabon.ga</a></li><li>Libreville, Gabon</li></ul>
+      </div>
+    </div>
+    <div class="bas-page">© <span id="annee"></span> Agence Gabonaise de Presse · Service ARCHIVA réalisé par OLOUOMO LAB</div>
+  </footer>
+
+  <dialog id="dlg" aria-labelledby="dlg-titre">
+    <div class="dlg-tete">
+      <small>Commande d'une copie</small>
+      <h2 id="dlg-titre"></h2>
+      <div class="prix" id="dlg-prix"></div>
+    </div>
+    <div class="progression" aria-hidden="true"><span id="p1" class="fait"></span><span id="p2"></span><span id="p3"></span></div>
+
     <div class="boite" id="etape-commande">
-      <h2>Obtenir ce document</h2>
-      <p class="meta" id="dlg-titre"></p>
+      <h3>Vos coordonnées</h3>
       <form id="form-commande">
         <label for="nom">Nom complet</label>
         <input id="nom" required minlength="3" autocomplete="name">
-        <label for="email">Adresse e-mail (le document y sera envoyé)</label>
+        <label for="email">Adresse e-mail</label>
         <input id="email" type="email" required autocomplete="email">
+        <div class="aide">Le lien de téléchargement y sera envoyé.</div>
         <label for="tel">Numéro Airtel Money ou Moov Money</label>
-        <input id="tel" type="tel" required placeholder="+241 …" autocomplete="tel">
+        <input id="tel" type="tel" required placeholder="+241 0X XX XX XX" autocomplete="tel">
         <div class="erreur" id="err" hidden></div>
         <div class="actions">
           <button type="button" class="secondaire" id="annuler">Annuler</button>
-          <button type="submit" class="or" id="payer">Payer</button>
+          <button type="submit" class="or" id="payer">Continuer vers le paiement</button>
         </div>
+        <div class="securite"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement validé sur votre téléphone · aucun code secret demandé ici</div>
       </form>
     </div>
+
     <div class="boite" id="etape-paiement" hidden>
-      <h2>Paiement</h2>
+      <h3>Paiement</h3>
       <p id="paiement-txt">Validez le paiement sur votre téléphone.</p>
+      <div class="attente" id="attente" hidden><div class="roue"></div>En attente de la confirmation du paiement…</div>
       <div class="test" id="zone-test" hidden>
         <b>Mode test</b> : aucun paiement réel n'est demandé. Le bouton ci-dessous simule un paiement réussi.
         <div class="actions"><button class="or" id="simuler">Simuler le paiement</button></div>
       </div>
       <div class="erreur" id="err2" hidden></div>
     </div>
+
     <div class="boite succes" id="etape-ok" hidden>
       <div class="rond">✓</div>
-      <h2>Paiement confirmé</h2>
+      <h3>Paiement confirmé</h3>
       <p>Un e-mail avec votre lien de téléchargement vient d'être envoyé à <b id="ok-email"></b>.<br>
         Le lien est valable 48 heures. Pensez à regarder dans les courriers indésirables.</p>
-      <p class="meta" style="margin-top:.6rem">Commande <span id="ok-num"></span></p>
+      <p class="info" style="margin-top:.6rem">Commande <b id="ok-num"></b> — conservez ce numéro.</p>
       <div class="actions" style="justify-content:center"><button class="principal" id="fermer">Fermer</button></div>
     </div>
   </dialog>
-
-  <footer>
-    Agence Gabonaise de Presse — portail des archives · Les copies délivrées sont réservées à un usage personnel ou documentaire ;
-    toute reproduction ou revente est interdite. · Service ARCHIVA réalisé par OLOUOMO LAB.
-  </footer>
 
   <script>
     const FONCTION = 'https://zqihaisbogulninjosuu.supabase.co/functions/v1/portail-public';
     const CLE = 'sb_publishable_BcpXk3us790AE-UlKazHug_r18yfzH_';
     const $ = (id) => document.getElementById(id);
-    let page = 0, requete = '', choisi = null, commande = null, mode = 'test';
+    let page = 0, requete = '', choisi = null, commande = null, mode = 'test', total = 0;
+    let documents = [], filtre = null;
+
+    const ICONES = {
+      depeche: '<path d="M4 4h12v16H6a2 2 0 0 1-2-2V4Z"/><path d="M16 8h4v10a2 2 0 0 1-2 2"/><path d="M8 8h4M8 12h4M8 16h4"/>',
+      photo: '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-8 8"/>',
+      affiche: '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+      document: '<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8l-5-5Z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/>',
+    };
+    function icone(type) {
+      const t = (type || '').toLowerCase();
+      const cle = /d[ée]p[êe]che|article|journal/.test(t) ? 'depeche' : /photo|image/.test(t) ? 'photo' : /affiche|carte|plan/.test(t) ? 'affiche' : 'document';
+      return `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">${ICONES[cle]}</svg>`;
+    }
 
     async function appeler(corps) {
       const r = await fetch(FONCTION, {
@@ -129,75 +454,136 @@
       if (!r.ok) throw new Error(j.erreur || 'Service momentanément indisponible');
       return j;
     }
-    const fcfa = (n) => new Intl.NumberFormat('fr-FR').format(n) + ' FCFA';
+    const fcfa = (n) => new Intl.NumberFormat('fr-FR').format(n).replace(/ | /g, ' ') + ' FCFA';
     const dateFr = (d) => d ? new Date(d + 'T12:00:00').toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
     const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+    function squelettes(n) {
+      $('resultats').innerHTML = Array.from({ length: n }, () => '<div class="squelette"></div>').join('');
+    }
+
     async function chercher(nouvelle) {
-      if (nouvelle) { page = 0; $('resultats').innerHTML = ''; }
+      if (nouvelle) { page = 0; documents = []; filtre = null; squelettes(6); }
       $('info').textContent = 'Recherche…';
       try {
         const j = await appeler({ action: 'rechercher', q: requete, page });
         mode = j.mode;
-        const n = Number(j.total || 0);
-        $('info').textContent = n === 0 ? '' : (requete ? `${n} document${n > 1 ? 's' : ''} pour « ${requete} »` : `${n} document${n > 1 ? 's' : ''} disponible${n > 1 ? 's' : ''}`);
-        if (n === 0 && page === 0) {
-          $('resultats').innerHTML = '<div class="vide">Aucun document ne correspond. Essayez un autre mot-clé.</div>';
-        }
-        for (const d of j.resultats) {
-          const el = document.createElement('article');
-          el.className = 'doc';
-          el.innerHTML = `<div>
-              <h3>${esc(d.titre)}</h3>
-              <div class="meta"><span class="cote">${esc(d.cote)}</span> · ${esc(d.type_document || 'Document')} · ${dateFr(d.date_document)}${d.province ? ' · ' + esc(d.province) : ''} · ${esc(d.rubrique)}${d.nb_pages ? ' · ' + d.nb_pages + ' p.' : ''}</div>
-              ${d.extrait ? `<p class="extrait">… ${esc(d.extrait).replace(/«/g, '<b>').replace(/»/g, '</b>')} …</p>` : ''}
-            </div>
-            <div class="prix"><b>${fcfa(d.prix)}</b><button class="principal">Obtenir</button></div>`;
-          el.querySelector('button').onclick = () => ouvrir(d);
-          $('resultats').appendChild(el);
-        }
-        $('suite').hidden = (page + 1) * 20 >= n;
+        $('bandeau-test').hidden = mode !== 'test';
+        total = Number(j.total || 0);
+        documents = documents.concat(j.resultats || []);
+        $('titre-resultats').textContent = requete ? `Résultats pour « ${requete} »` : 'Documents disponibles';
+        $('info').textContent = total === 0 ? '' : `${total} document${total > 1 ? 's' : ''}${requete ? ' trouvé' + (total > 1 ? 's' : '') : ' proposé' + (total > 1 ? 's' : '') + ' à la consultation'}`;
+        afficher();
       } catch (e) {
-        $('info').textContent = e.message;
+        $('resultats').innerHTML = `<div class="vide"><b>Le service est momentanément indisponible</b>${esc(e.message)}. Réessayez dans un instant.</div>`;
+        $('info').textContent = '';
       }
+    }
+
+    function filtres() {
+      const comptes = {};
+      for (const d of documents) if (d.rubrique) comptes[d.rubrique] = (comptes[d.rubrique] || 0) + 1;
+      const themes = Object.entries(comptes).sort((a, b) => b[1] - a[1]).slice(0, 8);
+      if (themes.length < 2) { $('filtres').innerHTML = ''; return; }
+      $('filtres').innerHTML = `<button type="button" aria-pressed="${filtre === null}" data-f="">Tous<span>${documents.length}</span></button>` +
+        themes.map(([t, n]) => `<button type="button" aria-pressed="${filtre === t}" data-f="${esc(t)}">${esc(t)}<span>${n}</span></button>`).join('');
+      $('filtres').querySelectorAll('button').forEach((b) => b.onclick = () => { filtre = b.dataset.f || null; afficher(); });
+    }
+
+    function afficher() {
+      filtres();
+      let liste = documents.filter((d) => !filtre || d.rubrique === filtre);
+      const tri = $('tri').value;
+      if (tri === 'recents') liste = [...liste].sort((a, b) => String(b.date_document).localeCompare(String(a.date_document)));
+      if (tri === 'anciens') liste = [...liste].sort((a, b) => String(a.date_document).localeCompare(String(b.date_document)));
+      if (tri === 'prix') liste = [...liste].sort((a, b) => a.prix - b.prix);
+
+      const zone = $('resultats');
+      zone.innerHTML = '';
+      if (liste.length === 0) {
+        zone.innerHTML = `<div class="vide">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/><path d="M8.5 11h5"/></svg>
+          <b>${requete ? 'Aucun document ne correspond à votre recherche' : 'Le catalogue est en cours de constitution'}</b>
+          ${requete ? 'Essayez un autre mot-clé : un lieu, un nom, une année.' : 'De nouveaux documents sont ajoutés régulièrement. Revenez bientôt.'}</div>`;
+      }
+      for (const d of liste) {
+        const el = document.createElement('article');
+        el.className = 'doc';
+        el.innerHTML = `
+          <div class="tete">
+            <div class="vignette">${icone(d.type_document)}<small>${d.nb_pages ? d.nb_pages + ' P.' : 'PDF'}</small></div>
+            <div>
+              <h3>${esc(d.titre)}</h3>
+              <div class="etiquettes">
+                <span class="etq type">${esc(d.type_document || 'Document')}</span>
+                ${d.rubrique ? `<span class="etq">${esc(d.rubrique)}</span>` : ''}
+              </div>
+            </div>
+          </div>
+          <div class="meta">
+            ${d.date_document ? `<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>${dateFr(d.date_document)}</span>` : ''}
+            ${d.province ? `<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12Z"/><circle cx="12" cy="9" r="2.5"/></svg>${esc(d.province)}</span>` : ''}
+            <span class="cote">${esc(d.cote)}</span>
+          </div>
+          ${d.extrait ? `<p class="extrait">${esc(d.extrait).replace(/«/g, '<b>').replace(/»/g, '</b>')}…</p>` : ''}
+          <div style="flex:1;min-height:1rem"></div>
+          <div class="pied">
+            <div class="prix">${fcfa(d.prix)}<small>copie numérique · PDF</small></div>
+            <button class="principal">Obtenir</button>
+          </div>`;
+        el.querySelector('button').onclick = () => ouvrir(d);
+        zone.appendChild(el);
+      }
+      $('suite').hidden = documents.length >= total;
+    }
+
+    function etape(n) {
+      ['p1', 'p2', 'p3'].forEach((id, i) => $(id).classList.toggle('fait', i < n));
+      $('etape-commande').hidden = n !== 1; $('etape-paiement').hidden = n !== 2; $('etape-ok').hidden = n !== 3;
     }
 
     function ouvrir(d) {
       choisi = d; commande = null;
-      $('dlg-titre').textContent = `${d.titre} — ${fcfa(d.prix)}`;
-      $('etape-commande').hidden = false; $('etape-paiement').hidden = true; $('etape-ok').hidden = true;
-      $('err').hidden = true; $('payer').disabled = false;
+      $('dlg-titre').textContent = d.titre;
+      $('dlg-prix').textContent = fcfa(d.prix);
+      etape(1);
+      $('err').hidden = true; $('err2').hidden = true; $('payer').disabled = false;
+      $('zone-test').hidden = true; $('attente').hidden = true;
       $('dlg').showModal();
     }
 
     async function confirme() {
       const s = await appeler({ action: 'statut', commande_id: commande.commande_id });
       $('ok-email').textContent = s.email; $('ok-num').textContent = s.numero;
-      $('etape-paiement').hidden = true; $('etape-ok').hidden = false;
+      etape(3);
     }
 
-    $('formulaire').onsubmit = (e) => { e.preventDefault(); requete = $('q').value.trim(); chercher(true); };
+    $('formulaire').onsubmit = (e) => { e.preventDefault(); requete = $('q').value.trim(); chercher(true); $('catalogue').scrollIntoView(); };
+    $('suggestions').querySelectorAll('button').forEach((b) => b.onclick = () => { $('q').value = b.dataset.q; requete = b.dataset.q; chercher(true); $('catalogue').scrollIntoView(); });
+    $('tri').onchange = afficher;
     $('plus').onclick = () => { page++; chercher(false); };
     $('annuler').onclick = () => $('dlg').close();
     $('fermer').onclick = () => $('dlg').close();
+    $('annee').textContent = new Date().getFullYear();
 
     $('form-commande').onsubmit = async (e) => {
       e.preventDefault();
       $('err').hidden = true; $('payer').disabled = true;
       try {
         commande = await appeler({ action: 'commander', document_id: choisi.id, nom: $('nom').value, email: $('email').value, telephone: $('tel').value });
-        $('etape-commande').hidden = true; $('etape-paiement').hidden = false;
+        etape(2);
         if (commande.mode === 'test') {
           $('paiement-txt').textContent = `Commande ${commande.numero} — ${fcfa(commande.montant)}.`;
           $('zone-test').hidden = false;
         } else if (commande.paiement_url) {
           window.location.href = commande.paiement_url; // page de paiement du prestataire
         } else {
-          $('paiement-txt').textContent = 'Validez le paiement sur votre téléphone. Cette page se met à jour automatiquement.';
+          $('paiement-txt').textContent = `Commande ${commande.numero} — ${fcfa(commande.montant)}. Validez le paiement sur votre téléphone : cette page se met à jour automatiquement.`;
+          $('attente').hidden = false;
           const minuteur = setInterval(async () => {
             const s = await appeler({ action: 'statut', commande_id: commande.commande_id }).catch(() => null);
             if (s && s.statut === 'payee') { clearInterval(minuteur); confirme(); }
-            if (s && s.statut === 'echouee') { clearInterval(minuteur); $('err2').textContent = 'Le paiement a échoué. Réessayez.'; $('err2').hidden = false; }
+            if (s && s.statut === 'echouee') { clearInterval(minuteur); $('attente').hidden = true; $('err2').textContent = 'Le paiement a échoué ou a été refusé. Vous pouvez réessayer.'; $('err2').hidden = false; }
           }, 4000);
         }
       } catch (err) {
