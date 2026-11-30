@@ -1051,3 +1051,18 @@ main:not(.home-main) > .dark-band,main:not(.home-main) > section.process,main:no
 /* Le jaune reste réservé aux appels à l'action principaux : boutons des cartes en marine */
 .card .btn-primary,.pricing-section .btn-primary{background:var(--primary);color:#fff;}
 .card .btn-primary:hover,.pricing-section .btn-primary:hover{background:#1E293B;color:#fff;}
+
+/* Logos clients : défilement continu (pause au survol, statique si mouvement réduit) */
+.trust-marquee{display:block;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);}
+.trust-track{display:flex;gap:1rem;width:max-content;animation:trustScroll 32s linear infinite;}
+.trust-marquee:hover .trust-track,.trust-marquee:focus-within .trust-track{animation-play-state:paused;}
+.trust-track > div{flex:0 0 210px;transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;}
+.trust-track > div:hover{transform:translateY(-4px);border-color:var(--brand-blue);box-shadow:0 10px 24px -12px rgba(0,146,225,.45);}
+@keyframes trustScroll{to{transform:translateX(calc(-50% - .5rem));}}
+@media (max-width:760px){.trust-track > div{flex-basis:170px;height:100px;}.trust-logos.trust-marquee{grid-template-columns:none;}}
+@media (prefers-reduced-motion:reduce){
+  .trust-marquee{-webkit-mask-image:none;mask-image:none;}
+  .trust-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center;}
+  .trust-track > [aria-hidden="true"]{display:none;}
+}
+.trust-logos .trust-track{height:auto;border:0;padding:8px 0 12px;background:none;border-radius:0;justify-content:flex-start;align-items:stretch;}
