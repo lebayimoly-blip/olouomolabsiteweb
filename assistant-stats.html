@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Tableau de bord de l'assistant — OLOUOMO LAB</title>
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/style.css">
+<style>
+  body{background:#F1F5F9}
+  .wrap{max-width:1100px;margin:0 auto;padding:32px 20px 60px}
+  .top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:24px}
+  .top img{width:44px}
+  .top h1{font-size:1.5rem;margin:0}
+  .top p{margin:0;color:#64748B;font-size:.95rem}
+  .top select,.top button{margin-left:auto;border:1px solid #CBD5E1;border-radius:8px;padding:8px 12px;font:inherit;background:#fff}
+  .top button{margin-left:0;cursor:pointer}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+  .kpi{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:16px 18px}
+  .kpi b{display:block;font:600 2rem 'Lexend',sans-serif;color:#0F172A;line-height:1.2}
+  .kpi span{display:block;color:#64748B;font-size:.9rem;line-height:1.35}
+  .kpi--gold{border-top:4px solid #FED225}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+  .card{background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:18px}
+  .card h2{font-size:1.05rem;margin:0 0 12px}
+  .bar{display:grid;grid-template-columns:150px 1fr 40px;align-items:center;gap:10px;margin:7px 0;font-size:.92rem}
+  .bar i{display:block;height:10px;border-radius:5px;background:#0369A1}
+  .bar em{font-style:normal;text-align:right;color:#334155;font-weight:600}
+  .days{display:flex;align-items:flex-end;gap:3px;height:120px;padding-top:6px}
+  .days div{flex:1;max-width:48px;background:#BAE6FD;border-radius:3px 3px 0 0;min-height:2px;position:relative}
+  .days div:hover{background:#0369A1}
+  .days div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#0F172A;color:#fff;font-size:12px;padding:3px 7px;border-radius:5px;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th{text-align:left;color:#64748B;font-weight:600;padding:8px;border-bottom:2px solid #E2E8F0}
+  td{padding:9px 8px;border-bottom:1px solid #F1F5F9;vertical-align:top}
+  td small{color:#64748B}
+  .tag{display:inline-block;background:#E0F2FE;color:#075985;border-radius:999px;padding:2px 9px;font-size:.8rem;font-weight:600;white-space:nowrap}
+  .lead{background:#FEF3C7;color:#92400E}
+  .login{max-width:380px;margin:12vh auto;background:#fff;border:1px solid #E2E8F0;border-radius:14px;padding:28px;text-align:center}
+  .login input{width:100%;border:1px solid #CBD5E1;border-radius:8px;padding:10px;font:inherit;margin:14px 0}
+  .login button{width:100%;border:0;background:#0369A1;color:#fff;border-radius:8px;padding:11px;font:600 1rem 'Lexend',sans-serif;cursor:pointer}
+  .err{color:#B91C1C;font-size:.9rem;min-height:1.2em}
+  .empty{color:#64748B;font-style:italic}
+  @media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 34px}}
+</style>
+</head>
+<body>
+<div id="login" class="login">
+  <img src="/assets/logo-symbole.png" alt="" width="52">
+  <h1 style="font-size:1.25rem;margin-top:10px">Tableau de bord de l'assistant</h1>
+  <form id="lf"><input id="pw" type="password" placeholder="Mot de passe" autocomplete="current-password" required>
+  <button type="submit">Ouvrir</button></form>
+  <p class="err" id="err"></p>
+</div>
+
+<div id="app" class="wrap" hidden>
+  <div class="top">
+    <img src="/assets/logo-symbole.png" alt="">
+    <div><h1>Ce que demandent vos visiteurs</h1><p>Questions posées à l'assistant du site — données anonymes</p></div>
+    <select id="jours" aria-label="Période"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="90">90 derniers jours</option></select>
+    <button id="out" type="button">Se déconnecter</button>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><b id="k-conv">0</b><span>conversations</span></div>
+    <div class="kpi"><b id="k-msg">0</b><span>questions posées</span></div>
+    <div class="kpi kpi--gold"><b id="k-int">0</b><span>conversations avec intention d'achat</span></div>
+    <div class="kpi"><b id="k-rate">0 %</b><span>des conversations avec intention</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>Sujets qui intéressent vos visiteurs</h2><div id="sujets"></div></div>
+    <div class="card"><h2>Pages d'où viennent les questions</h2><div id="pages"></div></div>
+  </div>
+  <div class="card" style="margin-bottom:18px"><h2>Questions par jour</h2><div class="days" id="days"></div></div>
+  <div class="card"><h2>Dernières questions</h2>
+    <table><thead><tr><th style="width:110px">Date</th><th>Question du visiteur</th><th style="width:150px">Sujet</th></tr></thead><tbody id="last"></tbody></table>
+  </div>
+  <p style="color:#64748B;font-size:.85rem;margin-top:16px">Les coordonnées laissées par les visiteurs arrivent dans Netlify › Forms › « assistant-prospect » (et par e-mail si la notification est activée).</p>
+</div>
+
+<script>
+var LABELS = { site_web:'Site web', application:'Application', cameras:'Caméras & biométrie', cybersecurite:'Cybersécurité', maintenance:'Maintenance',
+  reseaux_sociaux:'Réseaux sociaux', formation:'Formation', tarifs:'Tarifs', outils_gratuits:'Outils gratuits', archiva:'ARCHIVA', caisseami:'CAISSEAMI',
+  revisia:'RévisIA', recrutement_stage:'Stage / emploi', autre:'Autre' };
+var key = sessionStorage.getItem('olab-stats-key');
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function bars(el, rows, label){
+  if(!rows.length){el.innerHTML='<p class="empty">Pas encore de données.</p>';return;}
+  var max=rows[0][1];
+  el.innerHTML=rows.map(function(r){return '<div class="bar"><span>'+esc(label?label(r[0]):r[0])+'</span><i style="width:'+Math.max(3,r[1]/max*100)+'%"></i><em>'+r[1]+'</em></div>';}).join('');
+}
+function load(){
+  fetch('/api/assistant/stats?jours='+document.getElementById('jours').value,{headers:{'x-admin-key':key}})
+  .then(function(r){ if(r.status===401) throw new Error('auth'); return r.json(); })
+  .then(function(d){
+    document.getElementById('login').hidden=true; document.getElementById('app').hidden=false;
+    document.getElementById('k-conv').textContent=d.conversations;
+    document.getElementById('k-msg').textContent=d.messages;
+    document.getElementById('k-int').textContent=d.intentions;
+    document.getElementById('k-rate').textContent=(d.conversations?Math.round(d.intentions/d.conversations*100):0)+' %';
+    bars(document.getElementById('sujets'), d.sujets, function(s){return LABELS[s]||s;});
+    bars(document.getElementById('pages'), d.pages);
+    var mx=Math.max.apply(null,d.parJour.map(function(x){return x[1];}).concat([1]));
+    document.getElementById('days').innerHTML=d.parJour.length?d.parJour.map(function(x){return '<div style="height:'+(x[1]/mx*100)+'%" data-t="'+x[0].slice(8,10)+'/'+x[0].slice(5,7)+' : '+x[1]+'"></div>';}).join(''):'<p class="empty">Pas encore de données.</p>';
+    document.getElementById('last').innerHTML=d.dernieres.length?d.dernieres.map(function(l){
+      var dt=new Date(l.t); return '<tr><td><small>'+dt.toLocaleDateString('fr-FR',{day:'2-digit',month:'2-digit'})+' '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})+'<br>'+esc(l.page)+'</small></td><td>'+esc(l.question)+'</td><td><span class="tag">'+esc(LABELS[l.sujet]||l.sujet)+'</span>'+(l.contact?' <span class="tag lead">Intention</span>':'')+'</td></tr>';
+    }).join(''):'<tr><td colspan="3" class="empty">Pas encore de questions.</td></tr>';
+  })
+  .catch(function(e){
+    sessionStorage.removeItem('olab-stats-key'); document.getElementById('app').hidden=true; document.getElementById('login').hidden=false;
+    document.getElementById('err').textContent = e.message==='auth' ? 'Mot de passe incorrect.' : 'Chargement impossible.';
+  });
+}
+document.getElementById('lf').onsubmit=function(e){e.preventDefault();key=document.getElementById('pw').value;sessionStorage.setItem('olab-stats-key',key);load();};
+document.getElementById('jours').onchange=load;
+document.getElementById('out').onclick=function(){sessionStorage.removeItem('olab-stats-key');location.reload();};
+if(key) load();
+</script>
+</body>
+</html>

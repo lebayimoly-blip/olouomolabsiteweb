@@ -76,10 +76,11 @@
         <h2>4. Données personnelles</h2>
 
         <h3>4.1 Ce que nous collectons</h3>
-        <p>Nous ne collectons que les données que vous nous transmettez volontairement, et uniquement dans trois situations :</p>
+        <p>Nous ne collectons que les données que vous nous transmettez volontairement, et uniquement dans quatre situations :</p>
         <ul>
           <li><strong>Formulaire de contact</strong> — nom, adresse électronique, sujet et message. Ces données servent exclusivement à vous répondre.</li>
           <li><strong>Inscription à une formation</strong> — nom, numéro de téléphone et, le cas échéant, statut (élève, étudiant, adulte) ou établissement. Ces données servent à confirmer votre place, à vous envoyer les informations pratiques et à établir votre attestation de participation.</li>
+          <li><strong>Assistant du site</strong> — les questions posées à l'assistant (bulle de discussion), enregistrées sans votre nom ni votre adresse IP, pour vous répondre et améliorer nos informations. Si vous choisissez d'être recontacté, votre nom, votre téléphone ou e-mail et votre organisation nous sont transmis comme via le formulaire de contact.</li>
           <li><strong>Mesure d'audience</strong> — pages consultées, durée de visite, type d'appareil et provenance, via Google Analytics. Ces données sont agrégées et ne permettent pas de vous identifier.</li>
         </ul>
         <p>
@@ -97,13 +98,15 @@
         <ul>
           <li>Messages reçus via le formulaire de contact : 24 mois à compter du dernier échange.</li>
           <li>Inscriptions aux formations : 24 mois, afin de pouvoir rééditer une attestation si nécessaire.</li>
+          <li>Questions posées à l'assistant : 90 jours.</li>
           <li>Statistiques de fréquentation : 14 mois, conformément aux réglages de Google Analytics.</li>
         </ul>
 
         <h3>4.4 Qui y a accès</h3>
         <p>
-          Seule l'équipe d'Olouomo Lab accède à ces données. Trois prestataires techniques les traitent pour notre compte :
-          Netlify (hébergement du site et réception des formulaires), Google (mesure d'audience) et notre fournisseur de
+          Seule l'équipe d'Olouomo Lab accède à ces données. Quatre prestataires techniques les traitent pour notre compte :
+          Netlify (hébergement du site et réception des formulaires), Google (mesure d'audience), Anthropic (modèle
+          d'intelligence artificielle qui génère les réponses de l'assistant, sans conservation des échanges par la passerelle Netlify) et notre fournisseur de
           messagerie électronique. Aucun autre destinataire.
         </p>
 
@@ -205,5 +208,6 @@
   </footer>
 
   <script src="animations.js"></script>
+  <script src="/assistant.js" defer></script>
 </body>
 </html>

@@ -166,5 +166,10 @@
       } catch (e) {}
     })();
   </script>
+  <!-- Formulaire caché : permet à Netlify de détecter le formulaire envoyé par l'assistant (assistant.js) -->
+  <form name="assistant-prospect" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input name="bot-field"><input name="nom"><input name="coordonnees"><input name="organisation">
+    <input name="sujet"><input name="page"><textarea name="conversation"></textarea>
+  </form>
 </body>
 </html>
