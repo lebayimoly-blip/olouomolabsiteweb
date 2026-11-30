@@ -54,7 +54,7 @@
   .olab-assist{right:12px;bottom:12px}
   .olab-assist__btn .olab-assist__label{display:none}
   .olab-assist__btn{padding:10px}
-  .olab-assist__teaser{width:220px}
+  .olab-assist__teaser{display:none!important}
   .olab-assist[data-open="true"]{inset:0}
   .olab-assist__panel{position:fixed;inset:0;width:auto;height:100%;border-radius:0}
 }
