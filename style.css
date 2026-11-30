@@ -909,3 +909,32 @@ main:not(.home-main) > .dark-band,main:not(.home-main) > section.process,main:no
 .scan-figure.sm b{font-size:2.3rem;}
 .cta-band .btn-secondary{color:#fff;border-color:rgba(255,255,255,.75);}
 .cta-band .btn-secondary:hover{background:#fff;color:var(--primary);border-color:#fff;}
+
+/* ===== Réseaux & affiliations (GENI, GIE Bastos Business) ===== */
+.member-band{background:var(--paper-2);border-bottom:1px solid var(--line);padding:1.6rem 2rem;}
+.member-band .container{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:200px 1fr 1fr;gap:1rem 1.5rem;align-items:stretch;}
+.member-band > .container > p{font-family:'Lexend';font-size:.98rem;font-weight:500;color:var(--secondary);align-self:center;}
+.member{display:flex;gap:.9rem;align-items:flex-start;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);padding:1rem 1.1rem;}
+.member .ico{color:var(--accent);font-size:1.5rem;flex:none;margin-top:.1rem}
+.member b{display:block;font-family:'Lexend';font-weight:600;color:var(--primary);font-size:1rem;line-height:1.3}
+.member span{display:block;color:var(--secondary);font-size:.93rem;line-height:1.45;margin-top:.2rem}
+.member-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;max-width:1100px;margin:2rem auto 0;}
+.member-grid .member{padding:1.4rem 1.5rem}
+.member-grid .member b{font-size:1.15rem}
+@media (max-width:900px){.member-band{padding:1.4rem 1.2rem}.member-band .container{grid-template-columns:1fr}.member-grid{grid-template-columns:1fr}}
+
+/* ===== Preuve terrain : photos de présentation client ===== */
+.proof{display:grid;grid-template-columns:1.25fr 1fr;gap:2.2rem;align-items:center;max-width:1200px;margin:0 auto;}
+.proof-photos{display:grid;grid-template-columns:2fr 1fr;gap:.7rem;}
+.proof-photos img{width:100%;height:100%;max-height:380px;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow-md);display:block}
+.proof-photos.single{grid-template-columns:1fr}
+.proof-txt .section-tag{margin-bottom:.6rem}
+.proof-txt h2,.proof-txt h3{margin:.3rem 0 .8rem;line-height:1.25}
+.proof-txt h3{font-size:1.45rem}
+.proof-txt p{color:var(--secondary);margin-bottom:.8rem}
+.proof-txt ul{list-style:none;padding:0;margin:0 0 1.1rem;display:grid;gap:.45rem}
+.proof-txt li{display:flex;gap:.55rem;align-items:flex-start;color:var(--text)}
+.proof-txt li .ico{color:var(--green);margin-top:.2rem;flex:none}
+.proof-cap{font-size:.85rem;color:var(--muted);margin-top:.6rem;grid-column:1/-1}
+.proof-card{margin-top:1.5rem;padding:1.6rem;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);}
+@media (max-width:900px){.proof{grid-template-columns:1fr;gap:1.4rem}.proof-photos img{max-height:260px}}

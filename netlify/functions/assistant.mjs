@@ -29,6 +29,7 @@ const CONNAISSANCES = `
 Startup gabonaise d'ingénierie numérique fondée en 2024 à Owendo (Libreville). Une seule équipe pour le logiciel, le réseau et la sécurité.
 Adresse : Owendo, Carrefour Touré, derrière la pédiatrie, Libreville. E-mail : contact@olouomolab.com. Téléphone : +241 65 62 95 99 / 074 41 72 44.
 Chiffres : 12+ applications en production, 25+ sites web livrés, 200+ personnes formées en 2026, 15+ clients accompagnés. 100 % des applications validées par les clients (institutions, administrations, entreprises privées).
+Membre de la GENI (Gabonaise de l'Entrepreneuriat Numérique et de l'Innovation, environ 80 start-up gabonaises) et du GIE Bastos Business (groupement d'entreprises de RDC, du Cameroun, de Centrafrique et du Tchad) : permet de répondre en groupement à des appels d'offres d'envergure.
 Réponse aux demandes sous 2 h ouvrées. Devis clair sous 2 h ouvrées.
 Paiement : 50 % à la commande, 50 % à la livraison. Mobile Money, virement bancaire ou espèces à Libreville.
 
@@ -50,7 +51,7 @@ Modules : IA appliquée au travail, IA pour apprendre, Word, Excel (le plus dema
 Formateur principal : Moly Lebayi, fondateur, près de 10 ans d'expérience en marketing digital, 200+ personnes formées en 2026 (dont 175 femmes à Oyem).
 
 # Réalisations
-ARCHIVA (archivage numérique et gestion du courrier, réalisé pour l'Agence Gabonaise de Presse), RévisIA (IA éducative), HYGIA (audit sanitaire), NAUTIQ (audit maritime), RECENSA (recensement), ScanBillet (scan de tickets de transport), EFFECTIA (gestion RH).
+ARCHIVA (archivage numérique et gestion du courrier, réalisé pour l'Agence Gabonaise de Presse : présenté en séance de travail à la Direction générale et aux chefs de service de l'AGP, puis validé par le client en novembre 2026 ; mise en œuvre lancée), RévisIA (IA éducative), HYGIA (audit sanitaire), NAUTIQ (audit maritime), RECENSA (recensement), ScanBillet (scan de tickets de transport), EFFECTIA (gestion RH).
 
 # Outils gratuits (page /outils)
 - CAISSEAMI : cahier de comptes des commerçantes sur Android, sans internet. « +5000 savon » pour une vente, « -2000 transport » pour une dépense ; bilan automatique et PDF. Téléchargement sur /caisseami.
