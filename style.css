@@ -781,6 +781,8 @@ a.case:hover{border-color:#CBD5E1;box-shadow:var(--shadow-md);}
 .case h3{font-size:1.15rem;}
 .case p{color:var(--secondary);font-size:.97rem;}
 .case .more{display:inline-flex;align-items:center;gap:.35rem;margin-top:.3rem;color:var(--accent);font-weight:700;font-size:.95rem;}
+.case a.more{text-decoration:none;font-weight:600;font-size:.9rem;opacity:.9;}
+.case a.more:hover{text-decoration:underline;opacity:1;}
 .badge-ok{display:inline-flex;gap:.4rem;align-items:center;font-size:.88rem;font-weight:700;color:var(--green);white-space:nowrap;}
 .case-next{background:var(--paper-2);border:1.5px dashed #94A3B8;}
 .case-next .badge-ok{color:var(--accent);}

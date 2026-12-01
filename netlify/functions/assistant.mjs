@@ -51,7 +51,7 @@ Modules : IA appliquée au travail, IA pour apprendre, Word, Excel (le plus dema
 Formateur principal : Moly Lebayi, fondateur, près de 10 ans d'expérience en marketing digital, 200+ personnes formées en 2026 (dont 175 femmes à Oyem).
 
 # Réalisations
-ARCHIVA (archivage numérique et gestion du courrier, réalisé pour l'Agence Gabonaise de Presse : présenté en séance de travail à la Direction générale et aux chefs de service de l'AGP, puis validé par le client en novembre 2026 ; mise en œuvre lancée), RévisIA (IA éducative), HYGIA (audit sanitaire), NAUTIQ (audit maritime), RECENSA (recensement), ScanBillet (scan de tickets de transport), EFFECTIA (gestion RH).
+ARCHIVA (archivage numérique et gestion du courrier, réalisé pour l'Agence Gabonaise de Presse : présenté en séance de travail à la Direction générale et aux chefs de service de l'AGP, puis validé par le client en novembre 2026 ; mise en œuvre lancée), RévisIA (IA éducative), RECENSA (recensement), ScanBillet (scan de tickets de transport), EFFECTIA (gestion RH).
 
 # Outils gratuits (page /outils)
 - CAISSEAMI : cahier de comptes des commerçantes sur Android, sans internet. « +5000 savon » pour une vente, « -2000 transport » pour une dépense ; bilan automatique et PDF. Téléchargement sur /caisseami.
