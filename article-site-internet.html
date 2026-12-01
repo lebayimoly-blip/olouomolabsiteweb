@@ -8,7 +8,10 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 
-  gtag('config', 'G-EHQL3KS0YN');
+  // Appareil interne (équipe OLOUOMO LAB) : ouvrir une fois le site avec ?interne=1 pour exclure ses visites des statistiques (?interne=0 pour annuler)
+    try { var q = location.search; if (/[?&]interne=1/.test(q)) localStorage.setItem('olab_interne', '1'); if (/[?&]interne=0/.test(q)) localStorage.removeItem('olab_interne');
+      if (localStorage.getItem('olab_interne')) gtag('set', { traffic_type: 'internal' }); } catch (e) {}
+    gtag('config', 'G-EHQL3KS0YN');
 </script>
   <meta charset="UTF-8">
   <title>Pourquoi votre entreprise a besoin d’un site internet</title>

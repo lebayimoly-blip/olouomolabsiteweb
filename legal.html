@@ -1,6 +1,16 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EHQL3KS0YN"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // Appareil interne (équipe OLOUOMO LAB) : ouvrir une fois le site avec ?interne=1 pour exclure ses visites des statistiques (?interne=0 pour annuler)
+    try { var q = location.search; if (/[?&]interne=1/.test(q)) localStorage.setItem('olab_interne', '1'); if (/[?&]interne=0/.test(q)) localStorage.removeItem('olab_interne');
+      if (localStorage.getItem('olab_interne')) gtag('set', { traffic_type: 'internal' }); } catch (e) {}
+    gtag('config', 'G-EHQL3KS0YN');
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Mentions légales et politique de confidentialité d'Olouomo Lab : éditeur du site, hébergement, données collectées, cookies et exercice de vos droits.">

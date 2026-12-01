@@ -85,3 +85,56 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+// ---------------------------------------------------------------------------
+// Suivi des conversions Google Analytics 4 (événements à marquer « clés » dans GA4)
+//   generate_lead  : formulaire de contact / devis envoyé (method: formulaire)
+//   contact_email  : clic sur une adresse e-mail (mailto:)
+//   contact_phone  : clic sur un numéro de téléphone (tel:)
+//   cta_devis      : clic sur un bouton menant au formulaire (contact.html…)
+// (L'assistant IA envoie déjà assistant_open, assistant_message et generate_lead.)
+// ---------------------------------------------------------------------------
+(function () {
+  function track(name, params, cb) {
+    var done = false;
+    var finish = function () { if (!done) { done = true; if (cb) cb(); } };
+    try {
+      if (window.gtag) {
+        window.gtag('event', name, Object.assign({ page_path: location.pathname, transport_type: 'beacon', event_callback: finish }, params || {}));
+        if (cb) setTimeout(finish, 900); // n'empêche jamais l'envoi si GA est bloqué
+        return;
+      }
+    } catch (e) {}
+    finish();
+  }
+
+  // Formulaires Netlify « contact » (page d'accueil + page contact)
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.getAttribute('name') !== 'contact' || f.dataset.olabSent) return;
+    e.preventDefault();
+    f.dataset.olabSent = '1';
+    var subj = f.querySelector('[name="subject"]');
+    track('generate_lead', {
+      method: 'formulaire',
+      sujet: subj ? subj.value : 'non précisé',
+      emplacement: f.classList.contains('devis-form') ? 'accueil' : 'page_contact'
+    }, function () { HTMLFormElement.prototype.submit.call(f); });
+  }, true);
+
+  // Clics sur e-mail, téléphone et boutons « devis / contact »
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    var label = (a.textContent || a.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+    if (href.indexOf('mailto:') === 0) {
+      track('contact_email', { link_text: label });
+    } else if (href.indexOf('tel:') === 0) {
+      track('contact_phone', { link_text: label });
+    } else if (/(^|\/)contact(\.html)?([?#]|$)/.test(href) && !/(^|\/)contact(\.html)?$/.test(location.pathname)) {
+      var m = href.match(/[?&]sujet=([^&#]*)/);
+      track('cta_devis', { link_text: label, sujet: m ? decodeURIComponent(m[1].replace(/\+/g, ' ')) : 'contact' });
+    }
+  }, true);
+})();
